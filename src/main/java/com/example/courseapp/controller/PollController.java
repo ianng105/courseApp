@@ -69,7 +69,7 @@ public class PollController {
     }
 
     // 查看单个Poll
-    @GetMapping("/pollpage/{pollId}")
+    @GetMapping("pollpage/{pollId}")
     public ModelAndView viewPoll(@PathVariable String pollId, @Valid VoteForm form,Principal principal) {
         try {
             Poll poll = pollService.getPollById(pollId);

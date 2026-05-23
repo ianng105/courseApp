@@ -13,6 +13,7 @@
         }
         function goToPollPage(pollId) {
             window.location.href = "pollpage/"+pollId;
+
         }
     </script>
 </head>
@@ -30,6 +31,8 @@
 
 <h2>Poll</h2>
 <c:forEach items="${polls}" var="poll">
+
+
     <div onclick="goToPollPage('${poll.poll_id}')">
         <p><c:out value="${poll.question}"/></p>
         <br>

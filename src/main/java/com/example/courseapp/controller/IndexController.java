@@ -82,7 +82,7 @@ public class IndexController {
     }
 
 
-    @GetMapping("/pollPage/{pollId}")
+    /*@GetMapping("pollPage/{pollId}")
     public String pollPage(@PathVariable String pollId, Model model){
         try{
             Poll p = pollService.getPollById(pollId);
@@ -93,6 +93,8 @@ public class IndexController {
         }
 
     }
+    */
+
 
 
     @GetMapping("/lecture/{coursecode}")
