@@ -21,6 +21,7 @@ public class SecurityConfig {
                         .requestMatchers("/admin/**").hasRole("TEACHER")
                         // 需要登录才能访问的页面
                         .requestMatchers("/profile/**").authenticated()
+                        .requestMatchers("/pollpage/**").authenticated()
                         .requestMatchers("/poll/*/vote").authenticated()
                         .requestMatchers("/poll/*/comment").authenticated()
                         .requestMatchers("/lecture/*/comment").authenticated()

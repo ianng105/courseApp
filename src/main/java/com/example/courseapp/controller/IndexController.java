@@ -1,8 +1,14 @@
 package com.example.courseapp.controller;
 
-import com.example.courseapp.dao.*;
+import com.example.courseapp.dao.CourseService;
+import com.example.courseapp.dao.LectureService;
+import com.example.courseapp.dao.PollService;
+import com.example.courseapp.dao.UserService;
 import com.example.courseapp.exceptions.ResourceNotFoundException;
-import com.example.courseapp.models.*;
+import com.example.courseapp.models.Course;
+import com.example.courseapp.models.Lecture;
+import com.example.courseapp.models.Poll;
+import com.example.courseapp.models.Users;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -10,7 +16,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import java.security.Principal;
+import org.springframework.web.servlet.ModelAndView;
+
+import java.util.Collections;
 import java.util.List;
 
 @Controller
@@ -46,13 +54,33 @@ public class IndexController {
         return "login";
     }
 
+    @GetMapping("/profile")
+    public String profile(Model model, HttpSession session){
+            Users u = us.getUserByUsername((String) session.getAttribute("username"));
+            model.addAttribute("user",u);
+            return "profile";
 
-    @GetMapping("/admin/studentmanage")
-    public String StuManage(Model model){
-        List<Users> users = us.getUsers();
-        model.addAttribute("userlist",users);
-        return "studentmanage";
     }
+
+    @GetMapping("/admin/studentmanage/")
+    public ModelAndView StuManage(){
+        List<Users> users = us.getUsers();
+        ModelAndView mav = new ModelAndView("studentmanage");
+        mav.addObject("userlist",users);
+        mav.addObject("Searchform",new UserController.SearchUserForm());
+        return mav;
+    }
+
+    @GetMapping("/admin/studentmanage/{username}")
+    public ModelAndView StuManage2(@PathVariable String username){
+        ModelAndView mav = new ModelAndView("studentmanage");
+        Users stu=us.getUserByUsername(username);
+        mav.addObject("userlist", Collections.singletonList(stu));
+        mav.addObject("Searchform",new UserController.SearchUserForm());
+        return mav;
+
+    }
+
 
     @GetMapping("/pollPage/{pollId}")
     public String pollPage(@PathVariable String pollId, Model model){
@@ -65,6 +93,7 @@ public class IndexController {
         }
 
     }
+
 
     @GetMapping("/lecture/{coursecode}")
     public String courseMPage(@PathVariable String coursecode, Model model){
@@ -79,32 +108,6 @@ public class IndexController {
 
     }
 
-    @Autowired
-    private VoteService voteService;
 
-    @Autowired
-    private CommentService commentService;
-
-    @GetMapping("/profile")
-    public String profile(Model model, Principal principal){
-        Users u = us.getUserByUsername(principal.getName());
-        model.addAttribute("user", u);
-
-        try {
-            List<Vote> votes = voteService.getVotesByUser(principal.getName());
-            model.addAttribute("votes", votes);
-        } catch (ResourceNotFoundException e) {
-            model.addAttribute("votes", List.of());
-        }
-
-        try {
-            List<Comment> comments = commentService.getCommentsByUser(principal.getName());
-            model.addAttribute("comments", comments);
-        } catch (ResourceNotFoundException e) {
-            model.addAttribute("comments", List.of());
-        }
-
-        return "profile";
-    }
 
 }
