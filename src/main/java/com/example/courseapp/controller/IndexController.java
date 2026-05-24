@@ -82,19 +82,6 @@ public class IndexController {
     }
 
 
-    @GetMapping("/pollPage/{pollId}")
-    public String pollPage(@PathVariable String pollId, Model model){
-        try{
-            Poll p = pollService.getPollById(pollId);
-            model.addAttribute("poll",p);
-            return "poll";
-        }catch(ResourceNotFoundException e){
-            return "index";
-        }
-
-    }
-
-
     @GetMapping("/lecture/{coursecode}")
     public String courseMPage(@PathVariable String coursecode, Model model){
         try{
