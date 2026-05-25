@@ -24,7 +24,7 @@ public class SecurityConfig {
                         .requestMatchers("/pollpage/**").authenticated()
                         .requestMatchers("/poll/*/vote").authenticated()
                         .requestMatchers("/poll/*/comment").authenticated()
-                        .requestMatchers("/lecture/*/comment").authenticated()
+                        .requestMatchers("/lecture/**").authenticated()
 
                         // 其余公开
                         .anyRequest().permitAll()

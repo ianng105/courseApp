@@ -3,6 +3,7 @@ package com.example.courseapp.controller;
 import com.example.courseapp.dao.CourseService;
 import com.example.courseapp.exceptions.InvalidCourseCode;
 import com.example.courseapp.exceptions.ResourceNotFoundException;
+import com.example.courseapp.models.Course;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
@@ -109,18 +110,24 @@ public class CourseController {
 
     // 给课程添加Lecture - 表单页面
     @GetMapping("/admin/course/{coursecode}/lecture/new")
-    public String newLectureForm(@PathVariable String coursecode, Model model) {
-        model.addAttribute("coursecode", coursecode);
-        model.addAttribute("lectureForm", new LectureForm());
-        return "lecture-form";
-    }
+        public ModelAndView newLectureForm(@PathVariable String coursecode) {
+            try{
+                Course c=courseService.getCourse(coursecode);
+                return new ModelAndView("lecture", "Lecture", new CourseController.LectureForm());
+            }catch(ResourceNotFoundException e){
+                return new ModelAndView("");
+            }
+
+
+        }
+    
 
     // 给课程添加Lecture - 提交
     @PostMapping("/admin/course/{coursecode}/lecture/new")
     public String addLecture(@PathVariable String coursecode,
                              @ModelAttribute("lectureForm") @Valid LectureForm form,
                              BindingResult result) {
-        if (result.hasErrors()) return "lecture-form";
+        if (result.hasErrors()) return "lecture";
         try {
             courseService.addLecture(coursecode, form.getTitle(), form.getSummary());
         } catch (ResourceNotFoundException e) {

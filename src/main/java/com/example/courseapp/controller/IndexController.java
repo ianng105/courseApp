@@ -81,7 +81,7 @@ public class IndexController {
 
     }
 
-
+/*
     @GetMapping("/lecture/{coursecode}")
     public String courseMPage(@PathVariable String coursecode, Model model){
         try{
@@ -94,6 +94,8 @@ public class IndexController {
         }
 
     }
+
+ */
 
 
 
