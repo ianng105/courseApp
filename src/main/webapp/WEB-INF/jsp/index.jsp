@@ -8,8 +8,8 @@
     <script>
 
         //these path are just for testing
-        function goToCoursePage(){
-            window.location.href = 'course/new';
+        function goToCoursePage(cc){
+            window.location.href = 'lecture/'+cc;
         }
         function goToPollPage(pollId) {
             window.location.href = "pollpage/"+pollId;
@@ -20,7 +20,7 @@
 <body>
 <h2>Course</h2>
 <c:forEach items="${courses}" var="course">
-    <div onclick="goToCoursePage()">
+    <div onclick="goToCoursePage('${course.coursecode}')">
         <p>Title: <c:out value="${course.title}"/></p>
         <p>Course Code: <c:out value="${course.coursecode}"/></p>
         <p>Description: <c:out value="${course.description}"/></p>

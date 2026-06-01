@@ -32,6 +32,8 @@ public class Lecture {
         summary=s;
     }
 
+    public String getL_id(){return L_id;}
+
     public String getCoursecode(){
         return coursecode;
     }

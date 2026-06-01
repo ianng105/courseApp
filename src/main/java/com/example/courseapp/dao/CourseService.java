@@ -51,6 +51,7 @@ public class CourseService {
         if(c==null){
             throw new ResourceNotFoundException("this lecture does not exist");
         }
+        lRepo.save(l);
         c.addLecture(l);
         cRepo.save(c);
     }

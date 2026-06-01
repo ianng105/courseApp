@@ -115,30 +115,17 @@
     <p class="lecture-summary">${lecture.summary}</p>
 
     <div class="comment-section">
-        <h2>💬 评论区</h2>
-        <c:forEach var="comment" items="${comments}">
-            <div class="comment">
-                <div class="comment-meta">
-                    <strong>${comment.user.username}</strong> 发表于 ${comment.creationDate}
-                </div>
-                <div class="comment-text">${comment.text}</div>
-            </div>
-        </c:forEach>
-        <c:if test="${empty comments}">
-            <p style="text-align: center; color: #94a3b8;">暂无评论，快来抢沙发吧！</p>
-        </c:if>
+        <form:form method="POST" modelAttribute="Lecture">
+            <form:label path="title">Lecture Title</form:label><br/>
+            <form:errors path="title" cssClass="error" />
+            <form:input type="text" path="title"/><br/><br/>
 
-        <sec:authorize access="isAuthenticated()">
-            <form action="<c:url value='/lecture/addComment'/>" method="post">
-                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-                <input type="hidden" name="lectureId" value="${lecture.id}"/>
-                <textarea name="text" placeholder="在此输入您的评论..." required></textarea>
-                <button type="submit" class="submit-btn">发表评论</button>
-            </form>
-        </sec:authorize>
-        <sec:authorize access="isAnonymous()">
-            <p style="text-align: center; color: #94a3b8;">请<a href="<c:url value='/login'/>" style="color: #38bdf8;">登录</a>后发表评论。</p>
-        </sec:authorize>
+            <form:label path="summary"></form:label><br/>
+            <form:errors path="summary" cssClass="error"/>
+            <form:input type="textarea" rows="5" cols="30" path="summary"/><br/><br/>
+
+            <input type="submit" value="Add lecture"/>
+        </form:form>
     </div>
 </div>
 </body>
