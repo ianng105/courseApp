@@ -83,6 +83,7 @@ public class LectureController {
             model.addAttribute("attachments", lecture.getAttachments());
             model.addAttribute("comments", commentService.getCommentsByLecture(L_id));
              */
+            model.addAttribute("coursecode",coursecode);
             model.addAttribute("currentUser", principal.getName());
             for (Lecture i:lectures){
                 logger.info(i.getTitle());
@@ -104,7 +105,7 @@ public class LectureController {
 
     @GetMapping("/lecture/{L_id}/attachment")
     public ModelAndView newAttachmentForm(Model model){
-       return new ModelAndView("materials-form");
+       return new ModelAndView("materials-form","Attachment",new LectureController.AttachmentForm());
     }
 
     @PostMapping("/lecture/{L_id}/attachment")
