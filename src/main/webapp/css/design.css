@@ -1,0 +1,840 @@
+/* ==========================================================================
+   1. GLOBAL VARIABLES & RESETS
+   ========================================================================== */
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --accent-green: #10b981;
+    --accent-green-hover: #059669;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+    /* Button Secondary & Danger Semantics variants */
+    --secondary-color: #475569;
+    --secondary-hover: #334155;
+    --danger-color: #dc2626;
+    --danger-hover: #b91c1c;
+
+    /* Alert & Validation Colors */
+    --error-color: #ef4444;
+    --error-bg: #fee2e2;
+    --success-color: #10b981;
+    --success-bg: #d1fae5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+h2 {
+    margin: 0 0 20px 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+
+/* ==========================================================================
+   2. FORMS & INPUTS (Styles standard and Spring-rendered elements)
+   ========================================================================== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label,
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.form-control,
+form input[type="text"],
+form input[type="password"],
+form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: var(--text-main);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+}
+
+.form-control:focus,
+form input[type="text"]:focus,
+form input[type="password"]:focus,
+form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+textarea.form-control,
+form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+form input[type="file"].file-input {
+    padding: 6px 10px;
+    background-color: var(--bg-color);
+    cursor: pointer;
+}
+
+form input[type="file"].file-input::file-selector-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 12px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+form input[type="file"].file-input::file-selector-button:hover {
+    background-color: var(--primary-hover);
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.checkbox-group label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    user-select: none;
+    cursor: pointer;
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================================
+   3. BUTTONS & ACTIONS
+   ========================================================================== */
+.btn,
+form input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 24px;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    background-color: var(--primary-color);
+    color: white;
+    font-family: inherit;
+}
+
+.btn:active,
+form input[type="submit"]:active {
+    transform: scale(0.99);
+}
+
+.btn:hover,
+form input[type="submit"]:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Modifiers for Secondary contextual weights */
+.btn.btn-secondary {
+    background-color: var(--secondary-color);
+}
+.btn.btn-secondary:hover {
+    background-color: var(--secondary-hover);
+}
+
+/* Modifiers for Destructive core context paths */
+.btn.btn-danger {
+    background-color: var(--danger-color);
+}
+.btn.btn-danger:hover {
+    background-color: var(--danger-hover);
+}
+
+/* Structural downscaling for component lists layout nodes */
+.btn-sm {
+    padding: 6px 12px !important;
+    font-size: 0.85rem !important;
+    border-radius: 4px !important;
+}
+
+.nav-header .btn,
+.section-header .btn-primary {
+    width: auto;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.btn-add {
+    background-color: var(--accent-green);
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 400;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    padding: 0;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn-add:hover {
+    background-color: var(--accent-green-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-add.global-header-add {
+    width: 26px;
+    height: 26px;
+    font-size: 1.1rem;
+}
+
+.btn-add.miniature {
+    width: 20px;
+    height: 20px;
+    font-size: 0.85rem;
+}
+
+
+/* ==========================================================================
+   4. CARD & PAGE CONTAINER LAYOUTS
+   ========================================================================== */
+.dashboard-container {
+    width: 100%;
+    max-width: 1000px;
+    background: transparent;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.form-container,
+.container {
+    width: 100%;
+    max-width: 580px;
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.form-container.elevated-form {
+    max-width: 640px;
+}
+
+.code-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+
+/* ==========================================================================
+   5. DASHBOARD COMPONENT MODULES
+   ========================================================================== */
+.nav-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.header-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+}
+
+.section-wrapper {
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.clickable-card {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.clickable-card.structural-card {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    cursor: default;
+}
+
+.clickable-card:not(.structural-card):hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-color);
+    cursor: pointer;
+}
+
+.clickable-card p {
+    margin: 6px 0;
+    font-size: 0.95rem;
+}
+
+.card-title {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.card-meta {
+    font-size: 0.85rem !important;
+    color: var(--text-muted);
+}
+
+.card-desc {
+    color: var(--text-main);
+    margin-top: 10px !important;
+    line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   6. ALERTS & ERROR VALIDATIONS
+   ========================================================================== */
+.error {
+    display: block;
+    color: var(--error-color);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.alert-error {
+    background-color: var(--error-bg);
+    color: var(--error-color);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.alert-success {
+    background-color: var(--success-bg);
+    color: var(--success-color);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+
+/* ==========================================================================
+   7. LECTURE DETAILS PAGE MODULE SPECIFICS
+   ========================================================================== */
+.lecture-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+.lecture-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--text-main);
+}
+
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    padding: 8px 16px;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-btn:hover {
+    background-color: var(--border-color);
+    color: var(--primary-color);
+    border-color: var(--text-muted);
+}
+
+.lecture-summary {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-main);
+    margin-bottom: 32px;
+    background: var(--bg-color);
+    padding: 16px 20px;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 0 8px 8px 0;
+}
+
+.comment-section {
+    border-top: 2px dashed var(--border-color);
+    padding-top: 24px;
+    margin-top: 24px;
+}
+
+
+/* ==========================================================================
+   8. LECTURE GRID & DOWNLOAD ASSET PILLS
+   ========================================================================== */
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-right: 115px;
+}
+
+.teacher-action-inline {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--bg-color);
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: 1px dashed var(--border-color);
+    z-index: 2;
+}
+
+.action-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.attachment-section {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+}
+
+.no-materials-text {
+    font-size: 0.85rem !important;
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 4px 0 0 0 !important;
+}
+
+.attachment-vault {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.attachment-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.attachment-pill:hover {
+    background-color: #eff6ff;
+    border-color: rgba(37, 99, 235, 0.3);
+}
+
+.pill-icon {
+    font-size: 1.1rem;
+}
+
+.pill-text {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.attachment-pill:hover .pill-text {
+    color: var(--primary-hover);
+}
+
+
+/* ==========================================================================
+   9. POLL & VOTING COMPONENT STYLES
+   ========================================================================== */
+.poll-card h1 {
+    font-size: 1.6rem;
+    color: var(--text-main);
+    margin-top: 0;
+    margin-bottom: 24px;
+    line-height: 1.3;
+}
+
+.poll-options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.poll-option-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.poll-option-row:hover {
+    background-color: #ffffff;
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.poll-radio {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.option-text {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--text-main);
+    user-select: none;
+    flex-grow: 1;
+}
+
+.voted-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--success-color);
+    background-color: var(--success-bg);
+    padding: 2px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+
+/* ==========================================================================
+   10. CREATION BUILDERS & ACCOUNT SIGN-UP COMPONENTS
+   ========================================================================== */
+.form-divider {
+    border: none;
+    border-top: 1px dashed var(--border-color);
+    margin: 24px 0 16px 0;
+}
+
+.section-tag-muted {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+}
+
+.tight-gap {
+    margin-bottom: 14px;
+}
+
+.option-input-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.indexed-input-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.indexed-input-row label {
+    margin-bottom: 0;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.form-group-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 540px) {
+    .form-group-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+.section-label-inline {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 10px !important;
+}
+
+.identity-radio-group {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+}
+
+.radio-pill-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.radio-pill-item:hover {
+    background-color: #ffffff;
+    border-color: var(--primary-color);
+}
+
+.pill-title-label {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-main);
+    user-select: none;
+}
+
+.space-top {
+    margin-top: 28px;
+}
+
+
+/* ==========================================================================
+   11. STUDENT MANAGEMENT & ADMIN SEARCH FILTERS
+   ========================================================================== */
+.search-filter-wrapper {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.inline-search-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    width: 100%;
+}
+
+.search-input-group {
+    flex-grow: 1;
+}
+
+.search-submit-btn {
+    width: auto !important;
+    padding: 11px 24px !important;
+    white-space: nowrap;
+}
+
+@media (max-width: 580px) {
+    .inline-search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-submit-btn {
+        width: 100% !important;
+    }
+}
+
+/* Profiles Management Card Track Extensions */
+.user-profile-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;         /* Crucial: allows grid item to shrink below content size */
+    overflow: hidden;     /* Keeps child elements completely inside card boundaries */
+}
+
+.user-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 12px;
+}
+
+.user-card-header .card-title {
+    margin: 0;
+    font-size: 1.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Gracefully truncates overly long usernames with ... */
+}
+
+.user-role-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    background-color: #eff6ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    flex-shrink: 0;       /* Prevents the badge from squishing */
+}
+
+.user-card-body p {
+    font-size: 0.88rem !important;
+    color: var(--text-main);
+    margin: 6px 0 !important;
+    overflow-wrap: break-word; /* Forces standard text strings to wrap to the next line */
+    word-break: break-word;
+}
+
+.user-card-body p strong {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.security-masked-field {
+    font-family: monospace;
+    letter-spacing: 0.05em;
+    word-break: break-all; /* Forces continuous password hashes to split anywhere to prevent breakout */
+}
+
+/* Horizontal alignment wrappers for independent profile form targets */
+.user-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.inline-action-form {
+    flex: 1;
+}
+
+.inline-action-form .btn {
+    width: 100% !important;
+}

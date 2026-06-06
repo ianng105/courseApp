@@ -2,32 +2,48 @@
 <html>
 <head>
     <title>Sign-up</title>
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/design.css'/>">
 </head>
 <body>
-<h2>course</h2>
-<form:form method="POST" modelAttribute="Course">
-    <form:label path="title">Course title</form:label><br/>
-    <form:errors path="title" cssClass="error" />
-    <form:input type="text" path="title"/><br/><br/>
+<div class="form-container">
+    <h2>Course Registration</h2>
 
-    <form:label path="coursecode1">Course subject</form:label><br/>
-    <form:errors path="coursecode1" cssClass="error" />
-    <form:input type="text" path="coursecode1"/><br/><br/>
+    <form:form method="POST" modelAttribute="Course">
+        <div class="form-group">
+            <form:label path="title">Course Title</form:label>
+            <form:errors path="title" cssClass="error" />
+            <form:input type="text" path="title"/>
+        </div>
 
-    <form:label path="coursecode2">code number</form:label><br/>
-    <form:errors path="coursecode2" cssClass="error" />
-    <form:input type="text" path="coursecode2"/><br/><br/>
+        <div class="code-row">
+            <div class="form-group">
+                <form:label path="coursecode1">Course Subject</form:label>
+                <form:errors path="coursecode1" cssClass="error" />
+                <form:input type="text" path="coursecode1"/>
+            </div>
 
-    <form:label path="coursecode3">F or SEF</form:label><br/>
-    <form:errors path="coursecode3" cssClass="error" />
-    <form:input type="text" path="coursecode3"/><br/><br/>
+            <div class="form-group">
+                <form:label path="coursecode2">Code Number</form:label>
+                <form:errors path="coursecode2" cssClass="error" />
+                <form:input type="text" path="coursecode2"/>
+            </div>
 
-    <form:label path="description">description</form:label><br/>
-    <form:errors path="description" cssClass="error" />
-    <form:textarea path="description" rows="5" cols="30"/><br/><br/>
+            <div class="form-group">
+                <form:label path="coursecode3">F or SEF</form:label>
+                <form:errors path="coursecode3" cssClass="error" />
+                <form:input type="text" path="coursecode3"/>
+            </div>
+        </div>
 
-    <br/><br/>
-    <input type="submit" value="Add Course"/>
-</form:form>>
+        <div class="form-group">
+            <form:label path="description">Description</form:label>
+            <form:errors path="description" cssClass="error" />
+            <form:textarea path="description"/>
+        </div>
+
+        <input type="submit" value="Add Course"/>
+    </form:form>
+</div>
+
 </body>
 </html>

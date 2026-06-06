@@ -72,14 +72,14 @@ public class CourseController {
     }
 
     // 创建课程 - 表单页面
-    @GetMapping("course/new")
+    @GetMapping("/admin/course/new")
     // Accept this version
     public ModelAndView newCourseForm(Model model) {
         return new ModelAndView("course-form", "Course", new CourseController.Form());
     }
 
     // 创建课程 - 提交
-    @PostMapping("course/new")
+    @PostMapping("/admin/course/new")
     public String createCourse(@ModelAttribute("Course") @Valid CourseController.Form form, BindingResult result, Model model) {
         if (result.hasErrors()) return "course-form";
         try {
@@ -98,7 +98,7 @@ public class CourseController {
     }
 
     // 删除课程
-    @PostMapping("/admin/course/{coursecode}/delete")
+    @PostMapping("/lecture/admin/course/{coursecode}/delete")
     public String deleteCourse(@PathVariable String coursecode) {
         try {
             courseService.deleteCourse(coursecode);
@@ -109,7 +109,7 @@ public class CourseController {
     }
 
     // 给课程添加Lecture - 表单页面
-    @GetMapping("/admin/course/{coursecode}/lecture/new")
+    @GetMapping("/lecture/admin/course/{coursecode}/new")
         public ModelAndView newLectureForm(@PathVariable String coursecode) {
             try{
                 Course c=courseService.getCourse(coursecode);
@@ -117,13 +117,11 @@ public class CourseController {
             }catch(ResourceNotFoundException e){
                 return new ModelAndView("");
             }
-
-
         }
     
 
     // 给课程添加Lecture - 提交
-    @PostMapping("/admin/course/{coursecode}/lecture/new")
+    @PostMapping("/admin/course/{coursecode}/new")
     public String addLecture(@PathVariable String coursecode,
                              @ModelAttribute("lectureForm") @Valid LectureForm form,
                              BindingResult result) {
