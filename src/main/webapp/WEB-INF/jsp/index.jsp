@@ -1,12 +1,11 @@
-
 <html>
 <head>
-<html>
-<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Support Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/design.css'/>">
 
-    <title>Customer Support</title>
     <script>
-        //these path are just for testing
         function goToCoursePage(cc){
             window.location.href = 'lecture/'+cc;
         }
@@ -28,37 +27,60 @@
     </script>
 </head>
 <body>
-<button onclick="login()">login</button>
-<security:authorize access="hasRole('TEACHER')">
-    <h2>Users Information</h2>
-    <button onclick="checkUsers()" value="+">check out</button>
-</security:authorize>
-<h2>Course</h2>
-<security:authorize access="hasRole('TEACHER')">
-    <button onclick="ToAddCourse()" value="+">+</button>
-</security:authorize>
-<c:forEach items="${courses}" var="course">
-    <div onclick="goToCoursePage('${course.coursecode}')">
-        <p>Title: <c:out value="${course.title}"/></p>
-        <p>Course Code: <c:out value="${course.coursecode}"/></p>
-        <p>Description: <c:out value="${course.description}"/></p>
-        <br>
-    </div>
 
-</c:forEach>
+<div class="dashboard-container">
 
-<h2>Poll</h2>
-<c:forEach items="${polls}" var="poll">
+    <header class="nav-header">
+        <h1>Support & Learning Hub</h1>
+        <button class="btn btn-primary" onclick="login()">Login</button>
+    </header>
+
     <security:authorize access="hasRole('TEACHER')">
-        <button onclick="ToAddPoll()" value="+">+</button>
+        <div class="section-wrapper">
+            <div class="section-header">
+                <h2>Users Management</h2>
+                <button class="btn btn-primary" onclick="checkUsers()">Check Out Users</button>
+            </div>
+        </div>
     </security:authorize>
-    <div onclick="goToPollPage('${poll.poll_id}')">
-        <p><c:out value="${poll.question}"/></p>
-        <br>
+
+    <div class="section-wrapper">
+        <div class="section-header">
+            <h2>Available Courses</h2>
+            <security:authorize access="hasRole('TEACHER')">
+                <button class="btn btn-add" onclick="ToAddCourse()" title="Add Course">+</button>
+            </security:authorize>
+        </div>
+
+        <div class="card-grid">
+            <c:forEach items="${courses}" var="course">
+                <div class="clickable-card" onclick="goToCoursePage('${course.coursecode}')">
+                    <p class="card-title"><c:out value="${course.title}"/></p>
+                    <p class="card-meta">Code: <strong><c:out value="${course.coursecode}"/></strong></p>
+                    <p class="card-desc"><c:out value="${course.description}"/></p>
+                </div>
+            </c:forEach>
+        </div>
     </div>
 
-</c:forEach>
+    <div class="section-wrapper">
+        <div class="section-header">
+            <h2>Active Polls</h2>
+            <security:authorize access="hasRole('TEACHER')">
+                <button class="btn btn-add" onclick="ToAddPoll()" title="Add Poll">+</button>
+            </security:authorize>
+        </div>
+
+        <div class="card-grid">
+            <c:forEach items="${polls}" var="poll">
+                <div class="clickable-card" onclick="goToPollPage('${poll.poll_id}')">
+                    <p class="card-title">Topic: <c:out value="${poll.question}"/></p>
+                </div>
+            </c:forEach>
+        </div>
+    </div>
+
+</div>
 
 </body>
-
 </html>

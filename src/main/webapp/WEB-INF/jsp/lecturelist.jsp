@@ -1,5 +1,6 @@
 <html>
 <head>
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/design.css'/>">
     <title>lecture materials</title>
     <script>
         function addLecture(){
@@ -12,33 +13,55 @@
 </head>
 <body>
 
-<div class="container">
-    <h1>lecture materials</h1>
-    <security:authorize access="hasRole('TEACHER')">
-        <button onclick="addLecture()">+</button>
-    </security:authorize>
-    <div class="controls">
-        <a href="<c:url value='/'/>" class="nav-btn">🏠 Back to Home</a>
-        <a href="<c:url value='/addLecture'/>" class="nav-btn add-btn">＋ Add Lecture</a>
+<div class="dashboard-container">
+    <div class="nav-header">
+        <div class="header-title-group">
+            <h1>Lecture Materials</h1>
+            <security:authorize access="hasRole('TEACHER')">
+                <span class="action-label">Add Lecture</span>
+                <button onclick="addLecture()" class="btn-add" title="Add New Lecture">+</button>
+            </security:authorize>
+        </div>
+        <div class="controls">
+            <a href="<c:url value='/'/>" class="nav-btn">home</a>
+        </div>
     </div>
-    <div class="lecture-grid">
+
+    <div class="card-grid">
         <c:forEach items="${lectures}" var="lecture">
-            <div>
-                <h2><c:out value="${lecture.title}"/></h2>
-                <security:authorize access="hasRole('TEACHER')">
-                    <p>add materials</p>
-                    <button onclick="addCourseMaterials('${lecture.l_id}')">+</button>
-                </security:authorize>
-                <p><c:out value="${lecture.summary}"/></p>
-                <c:if test="empty lecture.attachments">
-                    <c:out value="No materials"/>
-                </c:if>
-                <c:forEach items="${lecture.attachments}" var="attachment" >
-                    <a href="<c:url value='/lecture/${lecture.l_id}/attachment/${attachment.a_id}'/>"></a>
-                </c:forEach>
+            <div class="clickable-card structural-card">
+                <div class="card-header-flex">
+                    <h2 class="card-title"><c:out value="${lecture.title}"/></h2>
+
+                    <security:authorize access="hasRole('TEACHER')">
+                        <div class="teacher-action-inline">
+                            <span class="action-label">Add Materials</span>
+                            <button onclick="addCourseMaterials('${lecture.l_id}')" class="btn-add miniature">+</button>
+                        </div>
+                    </security:authorize>
+                </div>
+
+                <p class="card-desc"><c:out value="${lecture.summary}"/></p>
+
+                <div class="attachment-section">
+                    <span class="section-tag">Resources</span>
+                    <c:if test="${empty lecture.attachments}">
+                        <p class="no-materials-text">No uploaded materials are linked to this lecture slot yet.</p>
+                    </c:if>
+
+                    <div class="attachment-vault">
+                        <c:forEach items="${lecture.attachments}" var="attachment">
+                            <a href="<c:url value='/lecture/${lecture.l_id}/attachment/${attachment.a_id}'/>" class="attachment-pill">
+                                <span class="pill-icon">📄</span>
+                                <span class="pill-text">Material Ref #${attachment.a_id}</span>
+                            </a>
+                        </c:forEach>
+                    </div>
+                </div>
             </div>
         </c:forEach>
     </div>
 </div>
+
 </body>
 </html>
