@@ -10,7 +10,7 @@ import java.util.List;
 public class Lecture {
     @Id
     @GeneratedValue
-    private String L_id;
+    private String l_id;
     private String coursecode;
     private String title;
     private String summary;
@@ -31,6 +31,8 @@ public class Lecture {
         title=t;
         summary=s;
     }
+
+    public String getL_id(){return l_id;}
 
     public String getCoursecode(){
         return coursecode;

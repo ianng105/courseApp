@@ -124,13 +124,13 @@ public class PollController {
     }
 
     // 新建Poll表单页面
-    @GetMapping(/*/admin*/"/poll/new")
+    @GetMapping("/admin/poll/new")
     public ModelAndView newPollForm() {
         return new ModelAndView("poll-form", "Poll", new PollController.Form());
     }
 
     // 创建Poll
-    @PostMapping(/*admin*/"/poll/new")
+    @PostMapping("/admin/poll/new")
     public String createPoll(@ModelAttribute("Poll") @Valid Form form, BindingResult result) {
         if (result.hasErrors() || form.getChoiceTexts().size() != 5) {
             return "poll-form";
